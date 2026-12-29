@@ -107,25 +107,23 @@ dd{margin-top:2px}
 /* contact */
 .contact{color:#fff}
 .contact.panel>.in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:30px}
-.contact h2{margin-bottom:clamp(24px,3vw,40px)}
-.hello{font-size:clamp(23px,2.5vw,34px);line-height:1.28;font-weight:600;letter-spacing:-.014em;max-width:23em}
-.reach{margin-top:auto;padding-top:56px}
-.wire{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(300px,auto);align-items:center;gap:28px;width:100%;height:clamp(76px,12vh,104px);padding:0;font:inherit;text-align:left;color:#fff;background:linear-gradient(#fff,#fff) 0 100%/100% 0 no-repeat;border:0;border-top:1.5px solid #fff;text-decoration:none;cursor:pointer;transition:background-size .35s var(--ease),color .2s,padding .35s var(--ease)}
-.reach li:last-child .wire{border-bottom:1.5px solid #fff}
-.wire canvas{display:block;width:100%;height:100%;min-height:0}
-.wire .name{font-size:20px;font-weight:550}
-.wire .name small{display:block;font-size:15px;font-weight:450;line-height:1.3}
-.wire .to{font-size:clamp(21px,2.1vw,29px);font-weight:700;font-stretch:84%;letter-spacing:-.012em;text-align:right;white-space:nowrap;transition:font-stretch .4s var(--ease)}
-.wire.hot{background-size:100% 100%;color:var(--c5);padding-left:26px;padding-right:26px}
-.wire.hot .to{font-stretch:100%}
-.wire:focus-visible{outline-offset:-6px}
-footer{margin-top:44px;font-size:16px}
+.hello{font-size:clamp(23px,2.1vw,29px);line-height:1.28;font-weight:600;letter-spacing:-.012em;max-width:24em}
+.mail{display:block;width:100%;margin-top:clamp(40px,6vw,72px);padding:30px 0 34px;border:0;border-top:1.5px solid #fff;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mail b{display:block;font-size:min(8.2vw,112px);line-height:1.05;letter-spacing:-.03em;font-weight:740;font-stretch:78%;white-space:nowrap;transition:font-stretch .5s var(--ease)}
+.mail:hover b,.mail:focus-visible b{font-stretch:92%}
+.mail span{display:inline-block;margin-top:14px;font-weight:650}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.links a{display:block;height:100%;padding:18px 0 34px;border-top:1.5px solid #fff;text-decoration:none}
+.links b{display:block;font-size:clamp(27px,2.7vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:700;font-stretch:80%;transition:font-stretch .4s var(--ease)}
+.links a:hover b,.links a:focus-visible b{font-stretch:108%}
+.links span{display:inline-block;margin-top:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .4s var(--ease)}
+.links a:hover span,.links a:focus-visible span{background-size:100% 2px}
+footer{margin-top:auto;padding-top:40px;font-size:16px}
 
 @media(max-width:900px){
   .two,.lead{grid-template-columns:minmax(0,1fr)}
   .two{gap:20px}
   dl{grid-template-columns:1fr 1fr}
-  .wire{grid-template-columns:110px minmax(0,1fr) auto}
   .project{grid-template-columns:minmax(0,1fr)}
   .project .what{grid-column:1;grid-row:auto}
 }
@@ -147,14 +145,12 @@ footer{margin-top:44px;font-size:16px}
   .field{flex-direction:column;gap:2px;align-items:stretch}
   .bytes span{font-size:15px}.bytes small{display:none}
   .contact.panel>.in{padding-bottom:24px}
-  .reach{padding-top:44px}
-  .wire{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 34px;gap:8px 16px;height:auto;padding:16px 0 14px}
-  .wire .to{grid-column:2;grid-row:1;font-size:19px}
-  .wire canvas{grid-column:1/-1;grid-row:2}
-  .wire .name{font-size:17px}
-  .wire.hot{padding-left:14px;padding-right:14px}
-  .wire.hot .to{font-stretch:84%}
+  .mail{padding:22px 0 26px}
+  .mail b,.mail:hover b,.mail:focus-visible b{font-size:calc((100vw - 40px)/9.8);font-stretch:78%}
+  .links{grid-template-columns:1fr}
+  .links a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 16px}
 }
+@media(max-width:370px){.tabs a{padding:8px 5px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
@@ -317,11 +313,11 @@ footer{margin-top:44px;font-size:16px}
 <section class="panel contact" style="--bg:var(--c5)"><div class="in">
   <h2>Contact</h2>
   <p class="hello">Have a junior embedded software position that could fit? I'd be glad to hear from you.</p>
-  <ul class="reach">
-    <li><button type="button" class="wire" id="mail" data-text="mahmoud@elbadrawy.de"><span class="name">Email<small>Press to copy</small></span><canvas aria-hidden="true"></canvas><span class="to" role="status">mahmoud@elbadrawy.de</span></button></li>
-    <li><a class="wire" target="_blank" rel="noopener" href="https://www.linkedin.com/in/mahmoud-elbadrawy" data-text="linkedin.com/in/mahmoud-elbadrawy"><span class="name">LinkedIn<small>View my profile</small></span><canvas aria-hidden="true"></canvas><span class="to">mahmoud-elbadrawy</span></a></li>
-    <li><a class="wire" target="_blank" rel="noopener" href="https://github.com/mahmoud-elbadrawy" data-text="github.com/mahmoud-elbadrawy"><span class="name">GitHub<small>See my code</small></span><canvas aria-hidden="true"></canvas><span class="to">mahmoud-elbadrawy</span></a></li>
-    <li><a class="wire" target="_blank" rel="noopener" href="https://www.xing.com/profile/Mahmoud_Elbadrawy" data-text="xing.com/profile/Mahmoud_Elbadrawy"><span class="name">XING<small>View my profile</small></span><canvas aria-hidden="true"></canvas><span class="to">Mahmoud_Elbadrawy</span></a></li>
+  <button type="button" class="mail" id="mail"><b>mahmoud@elbadrawy.de</b><span role="status">Press to copy</span></button>
+  <ul class="links">
+    <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/mahmoud-elbadrawy"><b>LinkedIn</b><span>View my profile</span></a></li>
+    <li><a target="_blank" rel="noopener" href="https://github.com/mahmoud-elbadrawy"><b>GitHub</b><span>See my code</span></a></li>
+    <li><a target="_blank" rel="noopener" href="https://www.xing.com/profile/Mahmoud_Elbadrawy"><b>XING</b><span>View my profile</span></a></li>
   </ul>
   <footer>© 2026 Mahmoud Elbadrawy</footer>
 </div></section>
@@ -387,36 +383,6 @@ function name(now){
   });
 }
 
-/* ---------- live signals ---------- */
-const css=getComputedStyle(document.documentElement);
-const lines=$$('.wire').map(a=>{
-  const c=a.querySelector('canvas'),o={c,g:c.getContext('2d'),color:'#fff',pos:0,speed:1,amp:.5,hot:false};
-  o.bits=[1,1,1,1,1,1,...[...a.dataset.text].flatMap(frame)];
-  const heat=v=>{o.hot=v;a.classList.toggle('hot',v);o.color=v?css.getPropertyValue('--c5').trim():'#fff';if(still)trace(o,0,1)};
-  a.addEventListener('pointerenter',()=>heat(true));a.addEventListener('pointerleave',()=>heat(false));
-  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))heat(true)});a.addEventListener('blur',()=>heat(false));
-  return o;
-});
-function fit(o){const r=Math.min(devicePixelRatio||1,2);o.W=o.c.clientWidth;o.H=o.c.clientHeight;o.c.width=o.W*r;o.c.height=o.H*r;o.g.setTransform(r,0,0,r,0,0)}
-function size(){
-  lines.forEach(fit);
-  if(still)lines.forEach(o=>trace(o,0,1));
-}
-function trace(o,dt,reveal){
-  if(o.c.clientWidth!==o.W)fit(o);
-  const{g,W,H}=o;g.clearRect(0,0,W,H);
-  o.speed+=((o.hot?2.6:1)-o.speed)*.08;o.amp+=((o.hot?.76:.46)-o.amp)*.14;
-  o.pos+=dt*34*o.speed;
-  const mid=H/2,h=H*o.amp/2,y=b=>b?mid-h:mid+h,end=W*reveal;
-  g.lineWidth=3.5;g.strokeStyle=o.color;g.lineJoin='round';g.lineCap='round';g.beginPath();
-  const w=9,n=o.bits.length;let i=Math.floor(o.pos/w),x=i*w-o.pos,v=o.bits[i%n];
-  g.moveTo(0,y(v));
-  while(x<end){const b=o.bits[i%n];if(b!==v){g.lineTo(x,y(v));g.lineTo(x,y(b));v=b}x+=w;i++}
-  g.lineTo(end,y(v));
-  g.stroke();
-}
-const sizes=new ResizeObserver(size);sizes.observe($('.reach'));size();
-
 /* ---------- section titles widen as their panel arrives ---------- */
 const titles=$$('h2').map(el=>({el,w:0}));
 function heads(){
@@ -428,12 +394,8 @@ function heads(){
 }
 
 /* ---------- one loop for everything that moves ---------- */
-let last=born;
 if(!still)requestAnimationFrame(function run(now){
-  const dt=clamp((now-last)/1000,0,.05);last=now;
   if(marks[0].getBoundingClientRect().top>0)name(now);
-  const c=marks[4].getBoundingClientRect().top;
-  if(c<innerHeight)lines.forEach(o=>trace(o,dt,clamp((innerHeight-c)/(innerHeight*.8),0,1)));
   heads();requestAnimationFrame(run);
 });
 
@@ -478,14 +440,14 @@ if(!still)requestAnimationFrame(function run(now){
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){shown=true;send();o.disconnect()}},{threshold:.6}).observe(inp.closest('.demo'));
 })();
 
-/* ---------- pressing the email row copies the address ---------- */
+/* ---------- pressing the email copies it ---------- */
 (()=>{
-  const row=$('#mail'),to=row.querySelector('.to'),address=to.textContent,line=lines.find(o=>o.c.parentElement===row);let timer;
-  const oldCopy=()=>{const t=document.createElement('textarea');t.value=address;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();row.focus({preventScroll:true});return ok};
-  row.addEventListener('click',async()=>{
+  const mail=$('#mail'),address=mail.querySelector('b').textContent,hint=mail.querySelector('span'),idle=hint.textContent;let timer;
+  const oldCopy=()=>{const t=document.createElement('textarea');t.value=address;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();mail.focus({preventScroll:true});return ok};
+  mail.addEventListener('click',async()=>{
     let ok=true;try{await navigator.clipboard.writeText(address)}catch(e){ok=oldCopy()}
     if(!ok){location.href='mailto:'+address;return}
-    to.textContent='Copied';line.speed=16;clearTimeout(timer);timer=setTimeout(()=>to.textContent=address,1800);
+    hint.textContent='Copied to your clipboard';clearTimeout(timer);timer=setTimeout(()=>hint.textContent=idle,2200);
   });
 })();
 </script>
