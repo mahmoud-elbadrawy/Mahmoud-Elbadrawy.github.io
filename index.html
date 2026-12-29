@@ -113,13 +113,20 @@ dd{margin-top:2px}
 
 /* contact */
 .contact{color:#fff}
-.reach a,.reach button{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;width:100%;padding:20px 0;font:inherit;font-size:20px;text-align:left;color:#fff;background:linear-gradient(#fff,#fff) 0 100%/100% 0 no-repeat;border:0;border-top:1.5px solid #fff;text-decoration:none;cursor:pointer;transition:background-size .3s var(--ease),color .2s,padding .3s var(--ease)}
-.reach li:last-child a{border-bottom:1.5px solid #fff}
-.reach span:nth-child(2){font-weight:680}
-.reach a:hover,.reach a:focus-visible,.reach button:hover,.reach button:focus-visible{background-size:100% 100%;color:var(--c5);padding-left:22px;padding-right:22px}
-.hello{font-size:21px;line-height:1.5;max-width:24em}
-footer{display:flex;justify-content:space-between;gap:24px;margin-top:88px;font-size:16px}
-.contact.panel>.in{padding-bottom:32px}
+.contact.panel>.in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:30px}
+.contact h2{margin-bottom:clamp(24px,3vw,40px)}
+.hello{font-size:clamp(23px,2.5vw,34px);line-height:1.28;font-weight:600;letter-spacing:-.014em;max-width:23em}
+.reach{margin-top:auto;padding-top:56px}
+.wire{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(300px,auto);align-items:center;gap:28px;width:100%;height:clamp(76px,12vh,104px);padding:0;font:inherit;text-align:left;color:#fff;background:linear-gradient(#fff,#fff) 0 100%/100% 0 no-repeat;border:0;border-top:1.5px solid #fff;text-decoration:none;cursor:pointer;transition:background-size .35s var(--ease),color .2s,padding .35s var(--ease)}
+.reach li:last-child .wire{border-bottom:1.5px solid #fff}
+.wire canvas{display:block;width:100%;height:100%;min-height:0}
+.wire .name{font-size:20px;font-weight:550}
+.wire .name small{display:block;font-size:15px;font-weight:450;line-height:1.3}
+.wire .to{font-size:clamp(21px,2.1vw,29px);font-weight:700;font-stretch:84%;letter-spacing:-.012em;text-align:right;white-space:nowrap;transition:font-stretch .4s var(--ease)}
+.wire.hot{background-size:100% 100%;color:var(--c5);padding-left:26px;padding-right:26px}
+.wire.hot .to{font-stretch:100%}
+.wire:focus-visible{outline-offset:-6px}
+footer{margin-top:44px;font-size:16px}
 
 @media(max-width:900px){
   .two,.lead{grid-template-columns:minmax(0,1fr)}
@@ -127,6 +134,7 @@ footer{display:flex;justify-content:space-between;gap:24px;margin-top:88px;font-
   dl{grid-template-columns:1fr 1fr}
   .channels a{grid-template-columns:150px minmax(0,1fr)}
   .channels small{display:none}
+  .wire{grid-template-columns:110px minmax(0,1fr) auto}
   .project{grid-template-columns:minmax(0,1fr)}
   .project .what{grid-column:1;grid-row:auto}
 }
@@ -150,9 +158,14 @@ footer{display:flex;justify-content:space-between;gap:24px;margin-top:88px;font-
   .read{grid-template-columns:1fr 1fr}
   .field{flex-direction:column;gap:2px;align-items:stretch}
   .bytes span{font-size:15px}.bytes small{display:none}
-  .reach a,.reach button{grid-template-columns:80px minmax(0,1fr);font-size:17px;gap:0 12px;padding:17px 0}
-  .reach .state{grid-column:2;font-size:15px}
-  .reach a:hover,.reach a:focus-visible,.reach button:hover,.reach button:focus-visible{padding-left:12px;padding-right:12px}
+  .contact.panel>.in{padding-bottom:24px}
+  .reach{padding-top:44px}
+  .wire{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 34px;gap:8px 16px;height:auto;padding:16px 0 14px}
+  .wire .to{grid-column:2;grid-row:1;font-size:19px}
+  .wire canvas{grid-column:1/-1;grid-row:2}
+  .wire .name{font-size:17px}
+  .wire.hot{padding-left:14px;padding-right:14px}
+  .wire.hot .to{font-stretch:84%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -322,16 +335,14 @@ footer{display:flex;justify-content:space-between;gap:24px;margin-top:88px;font-
 <div class="mark" id="contact"></div>
 <section class="panel contact" style="--bg:var(--c5)"><div class="in">
   <h2>Contact</h2>
-  <div class="two">
-    <p class="hello">If you have a junior embedded software position that could fit, I'd be glad to hear from you.</p>
-    <ul class="reach">
-      <li><button type="button" id="mail"><span>Email</span><span>mahmoud@elbadrawy.de</span><span class="state" role="status">Copy</span></button></li>
-      <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy"><span>LinkedIn</span><span>mahmoud-elbadrawy</span></a></li>
-      <li><a href="https://github.com/mahmoud-elbadrawy"><span>GitHub</span><span>mahmoud-elbadrawy</span></a></li>
-      <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy"><span>XING</span><span>Mahmoud_Elbadrawy</span></a></li>
-    </ul>
-  </div>
-  <footer><span>© 2026 Mahmoud Elbadrawy</span><a href="#top" id="up">Back to top</a></footer>
+  <p class="hello">Have a junior embedded software position that could fit? I'd be glad to hear from you.</p>
+  <ul class="reach">
+    <li><button type="button" class="wire" id="mail" data-sig="uart" data-text="mahmoud@elbadrawy.de"><span class="name">Email<small>Press to copy</small></span><canvas aria-hidden="true"></canvas><span class="to" role="status">mahmoud@elbadrawy.de</span></button></li>
+    <li><a class="wire" href="https://www.linkedin.com/in/mahmoud-elbadrawy" data-sig="uart" data-text="linkedin.com/in/mahmoud-elbadrawy"><span class="name">LinkedIn</span><canvas aria-hidden="true"></canvas><span class="to">mahmoud-elbadrawy</span></a></li>
+    <li><a class="wire" href="https://github.com/mahmoud-elbadrawy" data-sig="uart" data-text="github.com/mahmoud-elbadrawy"><span class="name">GitHub</span><canvas aria-hidden="true"></canvas><span class="to">mahmoud-elbadrawy</span></a></li>
+    <li><a class="wire" href="https://www.xing.com/profile/Mahmoud_Elbadrawy" data-sig="uart" data-text="xing.com/profile/Mahmoud_Elbadrawy"><span class="name">XING</span><canvas aria-hidden="true"></canvas><span class="to">Mahmoud_Elbadrawy</span></a></li>
+  </ul>
+  <footer>© 2026 Mahmoud Elbadrawy</footer>
 </div></section>
 </main>
 
@@ -346,7 +357,6 @@ const frame=c=>[0,...Array.from({length:8},(_,i)=>c.charCodeAt(0)>>i&1),1];
 const panels=$$('.panel'),marks=$$('.mark');
 const place=()=>panels.forEach((p,i)=>{p.style.top=i===panels.length-1?'auto':Math.min(0,innerHeight-p.offsetHeight)+'px'});
 new ResizeObserver(place).observe(document.body);addEventListener('resize',place);place();
-$('#up').onclick=e=>{e.preventDefault();scrollTo({top:0})};
 
 /* ---------- header tabs ---------- */
 (()=>{
@@ -398,19 +408,22 @@ function name(now){
 
 /* ---------- live signals ---------- */
 const css=getComputedStyle(document.documentElement);
-const lines=$$('.channels a').map(a=>{
-  const c=a.querySelector('canvas'),kind=a.dataset.sig,o={c,g:c.getContext('2d'),kind,color:css.getPropertyValue(a.dataset.color).trim(),pos:0,speed:1,amp:.5,duty:.5,hot:false};
+const lines=$$('.channels a,.wire').map(a=>{
+  const c=a.querySelector('canvas'),kind=a.dataset.sig,o={c,g:c.getContext('2d'),kind,end:a.matches('.wire'),color:a.dataset.color?css.getPropertyValue(a.dataset.color).trim():'#fff',pos:0,speed:1,amp:.5,duty:.5,hot:false};
   if(kind==='uart')o.bits=[1,1,1,1,1,1,...[...a.dataset.text].flatMap(frame)];
   if(kind==='clock')o.bits=[...Array(8).fill([0,1]).flat(),0,0,0,0,0,0,0,0];
-  a.addEventListener('pointerenter',()=>o.hot=true);a.addEventListener('pointerleave',()=>o.hot=false);
-  a.addEventListener('focus',()=>o.hot=true);a.addEventListener('blur',()=>o.hot=false);
+  const heat=v=>{o.hot=v;if(o.end){a.classList.toggle('hot',v);o.color=v?css.getPropertyValue('--c5').trim():'#fff';if(still)trace(o,0,1)}};
+  a.addEventListener('pointerenter',()=>heat(true));a.addEventListener('pointerleave',()=>heat(false));
+  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))heat(true)});a.addEventListener('blur',()=>heat(false));
   return o;
 });
+function fit(o){const r=Math.min(devicePixelRatio||1,2);o.W=o.c.clientWidth;o.H=o.c.clientHeight;o.c.width=o.W*r;o.c.height=o.H*r;o.g.setTransform(r,0,0,r,0,0)}
 function size(){
-  lines.forEach(o=>{const r=Math.min(devicePixelRatio||1,2);o.W=o.c.clientWidth;o.H=o.c.clientHeight;o.c.width=o.W*r;o.c.height=o.H*r;o.g.setTransform(r,0,0,r,0,0)});
+  lines.forEach(fit);
   if(still)lines.forEach(o=>trace(o,0,1));
 }
 function trace(o,dt,reveal){
+  if(o.end&&o.c.clientWidth!==o.W)fit(o);
   const{g,W,H}=o;g.clearRect(0,0,W,H);
   o.speed+=((o.hot?2.6:1)-o.speed)*.08;o.amp+=((o.hot?.76:.46)-o.amp)*.14;
   o.pos+=dt*34*o.speed;
@@ -433,7 +446,7 @@ function trace(o,dt,reveal){
   }
   g.stroke();
 }
-new ResizeObserver(size).observe($('.channels'));size();
+const sizes=new ResizeObserver(size);sizes.observe($('.channels'));sizes.observe($('.reach'));size();
 
 /* ---------- section titles widen as their panel arrives ---------- */
 const titles=$$('h2').map(el=>({el,w:0}));
@@ -450,8 +463,10 @@ let last=born;
 if(!still)requestAnimationFrame(function run(now){
   const dt=clamp((now-last)/1000,0,.05);last=now;
   if(marks[0].getBoundingClientRect().top>0){
-    name(now);const r=clamp((now-born)/1300,0,1),e=1-Math.pow(1-r,3);lines.forEach(o=>trace(o,dt,e));
+    name(now);const r=clamp((now-born)/1300,0,1),e=1-Math.pow(1-r,3);lines.forEach(o=>o.end||trace(o,dt,e));
   }
+  const c=marks[4].getBoundingClientRect().top;
+  if(c<innerHeight)lines.forEach(o=>{if(o.end)trace(o,dt,clamp((innerHeight-c)/(innerHeight*.8),0,1))});
   heads();requestAnimationFrame(run);
 });
 
@@ -498,12 +513,12 @@ if(!still)requestAnimationFrame(function run(now){
 
 /* ---------- pressing the email row copies the address ---------- */
 (()=>{
-  const row=$('#mail'),state=row.querySelector('.state'),address=row.children[1].textContent;let timer;
+  const row=$('#mail'),to=row.querySelector('.to'),address=to.textContent,line=lines.find(o=>o.c.parentElement===row);let timer;
   const oldCopy=()=>{const t=document.createElement('textarea');t.value=address;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();row.focus({preventScroll:true});return ok};
   row.addEventListener('click',async()=>{
     let ok=true;try{await navigator.clipboard.writeText(address)}catch(e){ok=oldCopy()}
     if(!ok){location.href='mailto:'+address;return}
-    state.textContent='Copied';clearTimeout(timer);timer=setTimeout(()=>state.textContent='Copy',2000);
+    to.textContent='Copied';line.speed=16;clearTimeout(timer);timer=setTimeout(()=>to.textContent=address,1800);
   });
 })();
 </script>
