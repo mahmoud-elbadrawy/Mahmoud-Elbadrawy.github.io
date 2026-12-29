@@ -5,116 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahmoud Elbadrawy, Embedded Software Engineer</title>
 <meta name="description" content="Mahmoud Elbadrawy is an embedded software engineer in Chemnitz, Germany. Working student at Infineon: C code examples, driver APIs and configuration tools for microcontrollers.">
+<meta name="theme-color" content="#1c3fd6">
 <link rel="canonical" href="https://elbadrawy.de/">
 <meta property="og:title" content="Mahmoud Elbadrawy, Embedded Software Engineer">
 <meta property="og:description" content="C code examples, driver APIs and configuration tools for Infineon microcontrollers. Based in Chemnitz, Germany.">
-<meta property="og:image" content="https://elbadrawy.de/myPic.webp">
+<meta property="og:image" content="https://elbadrawy.de/share.png">
 <meta property="og:url" content="https://elbadrawy.de/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--text:#1c1f21;--soft:#565c60;--rule:#cfd4d6;--accent:#0b5748;--side:210px;--gap:48px}
+:root{--text:#14161c;--soft:#5a5f6b;--rule:#d9dce3;--blue:#1c3fd6;--edge:clamp(20px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 "Libre Franklin",Arial,sans-serif;color:var(--text);background:#fff}
-a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+body{font:400 18px/1.6 "Libre Franklin",Arial,sans-serif;color:var(--text);background:#fff}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-img{display:block;max-width:100%}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 ul{list-style:none}
-.page{max-width:1080px;margin:0 auto;padding:0 32px}
+.in{max-width:1320px;margin:0 auto;padding-left:var(--edge);padding-right:var(--edge)}
 
-.top{display:flex;justify-content:flex-end;padding:26px 0}
-.top ul{display:flex;flex-wrap:wrap;gap:6px 28px}
-.top a{color:var(--text);text-decoration:none;font-size:16px}
+.hero,.contact{background:var(--blue);color:#fff}
+.hero a,.contact a{color:#fff}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding-top:26px;font-size:17px}
+.top ul{display:flex;flex-wrap:wrap;gap:4px 28px}
+.top a{text-decoration:none}
 .top a:hover{text-decoration:underline}
+h1{font-size:clamp(54px,13.2vw,184px);line-height:.92;font-weight:700;letter-spacing:-.03em;margin:clamp(48px,8vw,104px) 0 0 -.05em}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:clamp(32px,4vw,56px)}
+.lead .role{font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em;max-width:17em}
+.lead p.about{font-size:19px;max-width:34em}
+.lead p.about+p.about{margin-top:12px}
+.signal{padding-top:clamp(40px,5vw,72px);padding-bottom:28px}
+.signal svg{display:block;width:100%;height:auto;overflow:visible}
+.signal path{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.letters{display:grid;grid-template-columns:repeat(7,1fr);padding:0 2.7027%;margin-top:10px;font-weight:600}
+.signal figcaption{margin-top:12px;font-size:15px}
 
-.intro{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:end;padding:36px 0 72px}
-h1{font-size:clamp(40px,6.4vw,68px);line-height:1.03;font-weight:650;letter-spacing:-.025em}
-.role{font-size:22px;line-height:1.35;margin-top:14px;color:var(--soft)}
-.intro .about{font-size:19px;line-height:1.6;max-width:33em;margin-top:30px}
-.intro .about+.about{margin-top:14px}
-.photo{width:300px;height:360px;object-fit:cover;object-position:50% 20%;background:#f2f3f3}
-.reach{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px}
+section.block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px 56px;padding-top:88px;padding-bottom:88px;position:relative}
+section.block+section.block:before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1px;background:var(--rule)}
+h2{font-size:clamp(34px,3.8vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.block>h2{position:sticky;top:32px;align-self:start}
+h3{font-size:clamp(21px,2vw,26px);line-height:1.25;font-weight:650;letter-spacing:-.015em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px}
+.row+.row{margin-top:60px}
+.row>.when{order:2;padding-top:3px}
+.when,.where{color:var(--soft);font-size:17px}
+.where{margin-top:4px}
+.points{list-style:disc;padding-left:20px;margin-top:18px;max-width:40em}
+.points li{margin-top:9px}
+.with{margin-top:18px;font-weight:600;font-size:17px}
+.text{margin-top:10px;max-width:38em}
+.links{margin-top:14px;font-weight:600}
 
-section{border-top:1px solid var(--text);padding:30px 0 64px}
-.split,.row{display:grid;grid-template-columns:var(--side) 1fr;gap:var(--gap)}
-h2{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.01em;margin-bottom:26px}
-h3{font-size:20px;line-height:1.35;font-weight:650}
-.row{padding:26px 0;border-top:1px solid var(--rule)}
-h2+.row{border-top:0;padding-top:0}
-.row:last-child{padding-bottom:0}
-.when{color:var(--soft);font-size:16px;line-height:1.7}
-.where{color:var(--soft)}
-.points{margin-top:12px;max-width:42em}
-.points{list-style:disc;padding-left:20px}
-.points li{margin-top:8px}
-.with{margin-top:14px;color:var(--soft);font-size:16px;max-width:42em}
-.row p.text{margin-top:8px;max-width:42em}
-.links{margin-top:12px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
+dt{font-weight:650;font-size:20px;letter-spacing:-.01em}
+dd{margin-top:4px;color:#3d424d}
 
-dl{border-bottom:1px solid var(--rule)}
-dl div{display:grid;grid-template-columns:var(--side) 1fr;gap:var(--gap);padding:11px 0;border-top:1px solid var(--rule)}
-dt{font-weight:600}
+#projects .row{grid-template-columns:minmax(0,1fr)}
+#projects .row>.when{padding-top:12px}
+#projects h3{font-size:clamp(25px,2.7vw,36px);letter-spacing:-.025em;line-height:1.12}
 
-button{font:inherit;cursor:pointer}
-.plain{background:none;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.contact .in{padding-top:88px;padding-bottom:36px}
+.contact p{max-width:34em;font-size:19px;margin-top:22px}
+.contact .mail{max-width:none;font-size:clamp(25px,6vw,82px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:44px}
+.contact .mail a{text-decoration-thickness:.05em;text-underline-offset:.13em}
+.more{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:36px}
+.plain{font:inherit;cursor:pointer;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.plain:hover{text-decoration-thickness:2px}
+footer{margin-top:88px;font-size:15px}
 
-.contact p{max-width:38em}
-.contact .mail{font-size:clamp(22px,3.4vw,32px);font-weight:600;letter-spacing:-.01em;margin:22px 0 4px}
-.contact ul{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px}
-footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--soft);font-size:15px}
-
-@media(max-width:800px){
- :root{--side:160px;--gap:28px}
- .intro{grid-template-columns:1fr 220px;gap:32px}
- .photo{width:220px;height:270px}
+@media(max-width:860px){
+ section.block{grid-template-columns:minmax(0,1fr);padding-top:60px;padding-bottom:60px;gap:30px}
+ .block>h2{position:static}
+ .lead{grid-template-columns:1fr}
 }
-@media(max-width:640px){
- body{font-size:16px}
- .page{padding:0 20px}
- .top{justify-content:flex-start;padding:18px 0}
+@media(max-width:560px){
+ body{font-size:17px}
  .top ul{gap:4px 18px}
- .intro{grid-template-columns:1fr;gap:26px;padding:14px 0 48px}
- .photo{order:-1;width:150px;height:180px}
- .role{font-size:19px}.intro .about{font-size:17px;margin-top:22px}
- .row,dl div{grid-template-columns:1fr;gap:4px}
- section{padding:24px 0 48px}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .row>.when{order:0;padding:0 0 4px}
+ #projects .row>.when{order:2;padding-top:10px}
+ dl{grid-template-columns:1fr;gap:22px}
+ .signal path{stroke-width:1.5}
+ .contact .in{padding-top:60px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="page">
-<nav class="top" aria-label="Main"><ul>
-  <li><a href="#experience">Experience</a></li>
-  <li><a href="#skills">Skills</a></li>
-  <li><a href="#projects">Projects</a></li>
-  <li><a href="#education">Education</a></li>
-  <li><a href="#contact">Contact</a></li>
-</ul></nav>
-
-<main>
-<header class="intro" id="top">
-  <div>
-    <h1>Mahmoud Elbadrawy</h1>
-    <p class="role">Embedded software engineer in Chemnitz, Germany</p>
-    <p class="about">I'm a working student at Infineon, where I write C code examples for microcontroller peripherals, add missing driver APIs and build the tools engineers use to configure their devices.</p>
-    <p class="about">I'm looking for a full-time junior embedded software role in Germany and I'm open to relocation.</p>
-    <ul class="reach">
-      <li><a href="mailto:mahmoud@elbadrawy.de">mahmoud@elbadrawy.de</a></li>
-      <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy">LinkedIn</a></li>
-      <li><a href="https://github.com/mahmoud-elbadrawy">GitHub</a></li>
-      <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy">XING</a></li>
-    </ul>
+<header class="hero" id="top">
+<nav class="top in" aria-label="Main">
+  <span>Chemnitz, Germany</span>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<div class="in">
+  <h1>Mahmoud<br>Elbadrawy</h1>
+  <div class="lead">
+    <p class="role">Embedded software engineer, working student at Infineon</p>
+    <div>
+      <p class="about">I write C code examples for microcontroller peripherals, add missing driver APIs and build the tools engineers use to configure their devices.</p>
+      <p class="about">I'm looking for a full-time junior embedded software role in Germany and I'm open to relocation.</p>
+    </div>
   </div>
-  <img class="photo" src="myPic.webp" width="300" height="360" alt="Mahmoud Elbadrawy" fetchpriority="high">
+</div>
+<figure class="signal in">
+  <svg viewBox="0 0 1480 96" aria-hidden="true"><path d="M0 4H20H40V92H60V4H80V92H100V4H120H140V92H160H180V4H200V92H220V4H240V92H260V4H280V92H300H320H340H360V4H380H400V92H420V4H440V92H460H480H500H520V4H540V92H560V4H580H600V92H620V4H640V92H660V4H680V92H700V4H720H740V92H760V4H780H800V92H820V4H840V92H860V4H880H900H920H940V92H960V4H980H1000V92H1020V4H1040V92H1060V4H1080V92H1100V4H1120V92H1140V4H1160H1180H1200V92H1220V4H1240V92H1260H1280H1300V4H1320V92H1340H1360V4H1380H1400V92H1420V4H1440H1460H1480"/></svg>
+  <div class="letters" aria-hidden="true"><span>M</span><span>a</span><span>h</span><span>m</span><span>o</span><span>u</span><span>d</span></div>
+  <figcaption>My first name sent over UART (8N1), as a logic analyzer would show it.</figcaption>
+</figure>
 </header>
 
-<section id="experience">
+<main>
+<section class="block in" id="experience">
   <h2>Experience</h2>
+  <div>
   <article class="row">
     <p class="when">Nov 2025 to present</p>
     <div>
@@ -142,10 +154,12 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--soft);fo
       </ul>
     </div>
   </article>
+  </div>
 </section>
 
-<section id="skills">
+<section class="block in" id="skills">
   <h2>Skills</h2>
+  <div>
   <dl>
     <div><dt>Programming</dt><dd>C, C++, Python</dd></div>
     <div><dt>Markup</dt><dd>XML, SVG</dd></div>
@@ -159,10 +173,12 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--soft);fo
     <div><dt>Tools</dt><dd>Eclipse, VS Code, Keil, Proteus, Trello, Jira</dd></div>
     <div><dt>Languages</dt><dd>Arabic (native), English (C1, full professional), German (A2, currently learning)</dd></div>
   </dl>
+  </div>
 </section>
 
-<section id="projects">
+<section class="block in" id="projects">
   <h2>Projects</h2>
+  <div>
   <article class="row">
     <p class="when">C, CMake, Ceedling, Unity, GitHub Actions</p>
     <div>
@@ -187,10 +203,12 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--soft);fo
       <p class="links"><a href="https://github.com/mahmoud-elbadrawy/smart_parking">Smart parking code on GitHub</a></p>
     </div>
   </article>
+  </div>
 </section>
 
-<section id="education">
+<section class="block in" id="education">
   <h2>Education</h2>
+  <div>
   <article class="row">
     <p class="when">Oct 2024 to Mar 2028 (expected)</p>
     <div>
@@ -218,22 +236,23 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--soft);fo
       </ul>
     </div>
   </article>
+  </div>
 </section>
 
-<section id="contact" class="contact">
+</main>
+
+<section class="contact" id="contact"><div class="in">
   <h2>Contact</h2>
   <p>If you have a junior embedded software position that could fit, I'd be glad to hear from you. Email or LinkedIn is the easiest way to reach me.</p>
   <p class="mail"><a href="mailto:mahmoud@elbadrawy.de">mahmoud@elbadrawy.de</a></p>
-  <button class="plain" id="copyMail">Copy email address</button>
-  <ul>
+  <ul class="more">
+    <li><button class="plain" id="copyMail">Copy email address</button></li>
     <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy">LinkedIn</a></li>
     <li><a href="https://github.com/mahmoud-elbadrawy">GitHub</a></li>
     <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy">XING</a></li>
   </ul>
-</section>
-</main>
-<footer>Mahmoud Elbadrawy, Chemnitz, Germany</footer>
-</div>
+  <footer>Mahmoud Elbadrawy, Chemnitz, Germany</footer>
+</div></section>
 
 <script>
 const $=s=>document.querySelector(s);
