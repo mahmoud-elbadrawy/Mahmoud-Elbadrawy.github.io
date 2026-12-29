@@ -73,10 +73,11 @@ dd{margin-top:4px;color:#3d424d}
 .contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px 56px;padding-top:88px;padding-bottom:88px}
 .contact p{max-width:34em;font-size:19px}
 .reach{margin-top:36px}
-.reach a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid rgba(255,255,255,.35);text-decoration:none;transition:background-color .2s,color .2s,padding .25s}
+.reach a,.reach button{display:grid;width:100%;font:inherit;text-align:left;color:#fff;background:none;border:0;cursor:pointer;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid rgba(255,255,255,.35);text-decoration:none;transition:background-color .2s,color .2s,padding .25s}
 .reach li:last-child a{border-bottom:1px solid rgba(255,255,255,.35)}
-.reach a span:last-child{font-weight:600}
-.reach a:hover,.reach a:focus-visible{background:#fff;color:var(--blue);padding-left:18px;padding-right:18px}
+.reach button{grid-template-columns:120px minmax(0,1fr) auto}
+.reach span:nth-child(2){font-weight:600}
+.reach a:hover,.reach a:focus-visible,.reach button:hover,.reach button:focus-visible{background:#fff;color:var(--blue);padding-left:18px;padding-right:18px}
 .links a{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s}
 .links a:hover,.links a:focus-visible{background-size:100% 2px}
 
@@ -96,7 +97,10 @@ footer a:hover{text-decoration:underline}
  .top{font-size:16px}
  .tabs{margin:0 -12px}
  .tabs a{padding:8px 12px}
- .reach a{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}
+ .reach a{grid-template-columns:76px minmax(0,1fr);gap:4px 12px}
+ .reach button{grid-template-columns:76px minmax(0,1fr);gap:0 12px}
+ .reach .state{grid-column:2;font-size:15px}
+ .reach a:hover,.reach a:focus-visible,.reach button:hover,.reach button:focus-visible{padding-left:12px;padding-right:12px}
  .row{grid-template-columns:minmax(0,1fr)}
  .row>.when{order:0;padding:0 0 4px}
  dl{grid-template-columns:1fr;gap:22px}
@@ -258,7 +262,7 @@ footer a:hover{text-decoration:underline}
   <div>
     <p>If you have a junior embedded software position that could fit, I'd be glad to hear from you. Email or LinkedIn is the easiest way to reach me.</p>
     <ul class="reach">
-      <li><a href="mailto:mahmoud@elbadrawy.de"><span>Email</span><span>mahmoud@elbadrawy.de</span></a></li>
+      <li><button type="button" id="mail"><span>Email</span><span>mahmoud@elbadrawy.de</span><span class="state" role="status">Copy</span></button></li>
       <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy"><span>LinkedIn</span><span>mahmoud-elbadrawy</span></a></li>
       <li><a href="https://github.com/mahmoud-elbadrawy"><span>GitHub</span><span>mahmoud-elbadrawy</span></a></li>
       <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy"><span>XING</span><span>Mahmoud_Elbadrawy</span></a></li>
@@ -287,6 +291,22 @@ footer a:hover{text-decoration:underline}
     a.addEventListener('blur',clear);
   });
   tabs.addEventListener('pointerleave',clear);
+})();
+
+/* Pressing the email row copies the address */
+(()=>{
+  const row=document.querySelector('#mail'),state=row.querySelector('.state'),address=row.children[1].textContent;
+  let timer;
+  const oldCopy=()=>{
+    const t=document.createElement('textarea');t.value=address;t.style.cssText='position:fixed;opacity:0';
+    document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();row.focus({preventScroll:true});return ok;
+  };
+  row.addEventListener('click',async()=>{
+    let ok=true;
+    try{await navigator.clipboard.writeText(address)}catch(e){ok=oldCopy()}
+    if(!ok){location.href='mailto:'+address;return}
+    state.textContent='Copied';clearTimeout(timer);timer=setTimeout(()=>state.textContent='Copy',2000);
+  });
 })();
 </script>
 </body>
