@@ -28,10 +28,13 @@ ul{list-style:none}
 
 .hero,.contact{background:var(--blue);color:#fff}
 .hero a,.contact a{color:#fff}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding-top:26px;font-size:17px}
-.top ul{display:flex;flex-wrap:wrap;gap:4px 28px}
-.top a{text-decoration:none}
-.top a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 32px;padding-top:20px;font-size:17px}
+.tabs{position:relative;display:flex;flex-wrap:wrap;margin-right:-18px}
+.tabs a{position:relative;z-index:1;display:block;padding:9px 18px;font-weight:500;text-decoration:none;border-radius:99px;transition:color .2s}
+.tabs a:focus-visible{outline:0}
+.tabs a.on{color:var(--blue)}
+.glide{position:absolute;left:0;top:0;width:0;height:0;border-radius:99px;background:#fff;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1),opacity .18s}
+.glide.first{transition:opacity .18s}
 h1{font-size:clamp(54px,13.2vw,184px);line-height:.92;font-weight:700;letter-spacing:-.03em;margin:clamp(48px,8vw,104px) 0 0 -.05em}
 .lead{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;margin-top:clamp(32px,4vw,56px)}
 .lead .role{font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em;max-width:17em}
@@ -57,7 +60,7 @@ h3{font-size:clamp(21px,2vw,26px);line-height:1.25;font-weight:650;letter-spacin
 .points li{margin-top:9px}
 .with{margin-top:18px;font-weight:600;font-size:17px}
 .text{margin-top:10px;max-width:38em}
-.links{margin-top:22px}
+.links{margin-top:16px}
 
 dl{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px}
 dt{font-weight:650;font-size:20px;letter-spacing:-.01em}
@@ -67,55 +70,47 @@ dd{margin-top:4px;color:#3d424d}
 #projects .row>.when{order:0;padding:0 0 6px}
 #projects h3{font-size:clamp(25px,2.7vw,36px);letter-spacing:-.025em;line-height:1.12}
 
-.contact .in{padding-top:88px;padding-bottom:96px}
-.contact p{max-width:34em;font-size:19px;margin-top:22px}
-.contact .mail{max-width:none;font-size:clamp(25px,6vw,82px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:44px}
-.contact .mail a{text-decoration-thickness:.05em;text-underline-offset:.13em}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 17px/1.2 "Libre Franklin",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
-.hero .btn:hover,.contact .btn:hover{background:#fff;border-color:#fff;color:var(--blue)}
-.hero .solid,.contact .solid{background:#fff;border-color:#fff;color:var(--blue)}
-.hero .solid:hover,.contact .solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.links .btn{min-height:46px;padding:0 20px;font-size:16px;color:var(--blue)}
-.links .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px 56px;padding-top:88px;padding-bottom:88px}
+.contact p{max-width:34em;font-size:19px}
+.reach{margin-top:36px}
+.reach a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:17px 0;border-top:1px solid rgba(255,255,255,.35);text-decoration:none;transition:background-color .2s,color .2s,padding .25s}
+.reach li:last-child a{border-bottom:1px solid rgba(255,255,255,.35)}
+.reach a span:last-child{font-weight:600}
+.reach a:hover,.reach a:focus-visible{background:#fff;color:var(--blue);padding-left:18px;padding-right:18px}
+.links a{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .25s}
+.links a:hover,.links a:focus-visible{background-size:100% 2px}
 
-footer{background:var(--ink);color:#fff}
-footer .cols{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:40px 56px;padding-top:64px;padding-bottom:56px}
-footer .who{font-size:clamp(26px,2.6vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.025em}
-footer .cols p+p{margin-top:12px;color:#b4b9c8;max-width:24em}
-footer h3{font-size:17px;letter-spacing:0;color:#b4b9c8;font-weight:500}
-footer li{margin-top:10px}
+footer{background:var(--ink);color:#b4b9c8;font-size:16px}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding-top:28px;padding-bottom:28px}
 footer a{color:#fff;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;padding-top:22px;padding-bottom:30px;font-size:16px;color:#b4b9c8;position:relative}
-footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1px;background:#353a4b}
 
 @media(max-width:860px){
  section.block{grid-template-columns:minmax(0,1fr);padding-top:60px;padding-bottom:60px;gap:30px}
  .block>h2{position:static}
  .lead{grid-template-columns:1fr}
+ .contact .in{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
  body{font-size:17px}
- .top ul{gap:4px 18px}
+ .top{font-size:16px}
+ .tabs{margin:0 -12px}
+ .tabs a{padding:8px 12px}
+ .reach a{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}
  .row{grid-template-columns:minmax(0,1fr)}
  .row>.when{order:0;padding:0 0 4px}
  dl{grid-template-columns:1fr;gap:22px}
  .signal path{stroke-width:1.5}
- .btns{gap:10px}
- .btns .btn{padding:0 16px;font-size:16px}
  .contact .in{padding-top:60px;padding-bottom:64px}
- footer .cols{grid-template-columns:1fr 1fr;padding-top:48px}
- footer .cols>:first-child{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
 <nav class="top in" aria-label="Main">
   <span>Chemnitz, Germany</span>
-  <ul>
+  <ul class="tabs">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -130,11 +125,6 @@ footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var
     <div>
       <p class="about">I develop C code examples that show how to use the peripherals of Infineon microcontrollers, from GPIO and ADC to timers and LIN communication. I also extend low-level drivers, write linker files and add interactive graph views to device configuration tools.</p>
       <p class="about">I'm looking for a full-time junior embedded software role in Germany and I'm open to relocation.</p>
-      <ul class="btns">
-        <li><a class="btn solid" href="mailto:mahmoud@elbadrawy.de">Email me</a></li>
-        <li><a class="btn" href="https://www.linkedin.com/in/mahmoud-elbadrawy">LinkedIn</a></li>
-        <li><a class="btn" href="https://github.com/mahmoud-elbadrawy">GitHub</a></li>
-      </ul>
     </div>
   </div>
 </div>
@@ -206,7 +196,7 @@ footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var
     <div>
       <h3>Embedded C Project Template and CI/CD</h3>
       <p class="text">A reusable embedded C project template with a CMake-based build system and a unit-testing setup using Ceedling and Unity, so application logic can be tested on the host. GitHub Actions cross-compiles the code and runs the unit tests on every commit.</p>
-      <p class="links"><a class="btn" href="https://github.com/mahmoud-elbadrawy/c-project-template" aria-label="View code on GitHub: project template">View code on GitHub</a></p>
+      <p class="links"><a href="https://github.com/mahmoud-elbadrawy/c-project-template" aria-label="View code on GitHub: project template">View code on GitHub</a></p>
     </div>
   </article>
   <article class="row">
@@ -214,7 +204,7 @@ footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var
     <div>
       <h3>Smart Home Control System</h3>
       <p class="text">A bare-metal home automation and security system on the ATmega32. I wrote the low-level drivers for the LM35 temperature sensors, LDR light sensors, LCD, keypad and PWM-controlled servo motors.</p>
-      <p class="links"><a class="btn" href="https://github.com/mahmoud-elbadrawy/smart_home" aria-label="View code on GitHub: smart home">View code on GitHub</a></p>
+      <p class="links"><a href="https://github.com/mahmoud-elbadrawy/smart_home" aria-label="View code on GitHub: smart home">View code on GitHub</a></p>
     </div>
   </article>
   <article class="row">
@@ -222,7 +212,7 @@ footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var
     <div>
       <h3>Smart Parking System</h3>
       <p class="text">Detects free parking spaces and controls the entry gate automatically, with real-time telemetry. Built around the ATmega32.</p>
-      <p class="links"><a class="btn" href="https://github.com/mahmoud-elbadrawy/smart_parking" aria-label="View code on GitHub: smart parking">View code on GitHub</a></p>
+      <p class="links"><a href="https://github.com/mahmoud-elbadrawy/smart_parking" aria-label="View code on GitHub: smart parking">View code on GitHub</a></p>
     </div>
   </article>
   </div>
@@ -265,51 +255,39 @@ footer .end:before{content:"";position:absolute;top:0;left:var(--edge);right:var
 
 <section class="contact" id="contact"><div class="in">
   <h2>Contact</h2>
-  <p>If you have a junior embedded software position that could fit, I'd be glad to hear from you. Email or LinkedIn is the easiest way to reach me.</p>
-  <p class="mail"><a href="mailto:mahmoud@elbadrawy.de">mahmoud@elbadrawy.de</a></p>
-  <ul class="btns">
-    <li><a class="btn solid" href="mailto:mahmoud@elbadrawy.de">Write an email</a></li>
-    <li><button class="btn" id="copyMail">Copy email address</button></li>
-  </ul>
+  <div>
+    <p>If you have a junior embedded software position that could fit, I'd be glad to hear from you. Email or LinkedIn is the easiest way to reach me.</p>
+    <ul class="reach">
+      <li><a href="mailto:mahmoud@elbadrawy.de"><span>Email</span><span>mahmoud@elbadrawy.de</span></a></li>
+      <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy"><span>LinkedIn</span><span>mahmoud-elbadrawy</span></a></li>
+      <li><a href="https://github.com/mahmoud-elbadrawy"><span>GitHub</span><span>mahmoud-elbadrawy</span></a></li>
+      <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy"><span>XING</span><span>Mahmoud_Elbadrawy</span></a></li>
+    </ul>
+  </div>
 </div></section>
 
-<footer>
-  <div class="in cols">
-    <div>
-      <p class="who">Mahmoud Elbadrawy</p>
-      <p>Embedded software engineer in Chemnitz, Germany. Open to junior roles across the country.</p>
-    </div>
-    <nav aria-label="Footer">
-      <h3>On this page</h3>
-      <ul>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h3>Profiles</h3>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/mahmoud-elbadrawy">LinkedIn</a></li>
-        <li><a href="https://github.com/mahmoud-elbadrawy">GitHub</a></li>
-        <li><a href="https://www.xing.com/profile/Mahmoud_Elbadrawy">XING</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="in end"><span>© 2026 Mahmoud Elbadrawy</span><a href="#top">Back to top</a></div>
-</footer>
+<footer><div class="in"><span>© 2026 Mahmoud Elbadrawy</span><a href="#top">Back to top</a></div></footer>
 
 <script>
-const $=s=>document.querySelector(s);
-const TO='mahmoud@elbadrawy.de';
-function copy(text,btn,done){
-  const label=btn.textContent;
-  navigator.clipboard.writeText(text).then(()=>{
-    btn.textContent=done;setTimeout(()=>btn.textContent=label,1800);
-  }).catch(()=>{btn.textContent='Select the text to copy it'});
-}
-$('#copyMail').onclick=e=>copy(TO,e.target,'Email address copied');
+/* White highlight that slides to the header tab under the pointer */
+(()=>{
+  const tabs=document.querySelector('.tabs'),links=[...tabs.querySelectorAll('a')];
+  const glide=document.createElement('li');glide.className='glide first';glide.setAttribute('aria-hidden','true');tabs.append(glide);
+  const move=a=>{
+    const t=tabs.getBoundingClientRect(),r=a.getBoundingClientRect();
+    glide.style.width=r.width+'px';glide.style.height=r.height+'px';
+    glide.style.transform=`translate(${r.left-t.left}px,${r.top-t.top}px)`;
+    glide.style.opacity=1;links.forEach(l=>l.classList.toggle('on',l===a));
+    requestAnimationFrame(()=>glide.classList.remove('first'));
+  };
+  const clear=()=>{glide.style.opacity=0;glide.classList.add('first');links.forEach(l=>l.classList.remove('on'))};
+  links.forEach(a=>{
+    a.addEventListener('pointerenter',()=>move(a));
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))move(a)});
+    a.addEventListener('blur',clear);
+  });
+  tabs.addEventListener('pointerleave',clear);
+})();
 </script>
 </body>
 </html>
